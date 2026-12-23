@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Crop Recommendation System</title>
+
+  <!-- For CSS Connect -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <!-- For JS Connect -->
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Smart Crop Recommendation</h1>
+        <p>Soil nutrients aur mausam ke hisaab se best fasal predict karein (Decision Tree &amp; Random Forest)</p>
+      </div>
+      <div class="pills">
+        <span class="pill">Dataset: 2,200 × 7</span>
+        <span class="pill">Train: 1,760 | Test: 440</span>
+        <span class="pill">RF Test Acc: 99.32%</span>
+      </div>
+    </header>
+
+    <div class="grid-main">
+      <form class="card" id="cropForm">
+        <div class="section-title">Soil Nutrients (mg/kg)</div>
+        <div class="row-3">
+          <div>
+            <label for="N">Nitrogen (N)</label>
+            <input id="N" name="N" type="number" step="any" value="90" required />
+          </div>
+          <div>
+            <label for="P">Phosphorus (P)</label>
+            <input id="P" name="P" type="number" step="any" value="42" required />
+          </div>
+          <div>
+            <label for="K">Potassium (K)</label>
+            <input id="K" name="K" type="number" step="any" value="43" required />
+          </div>
+        </div>
+
+        <div class="section-title">Weather &amp; Soil Conditions</div>
+        <div class="row-2">
+          <div>
+            <label for="temperature">Temperature (°C)</label>
+            <input id="temperature" name="temperature" type="number" step="any" value="20.87" required />
+          </div>
+          <div>
+            <label for="humidity">Humidity (%)</label>
+            <input id="humidity" name="humidity" type="number" step="any" value="82.00" required />
+          </div>
+          <div>
+            <label for="ph">Soil pH (0–14)</label>
+            <input id="ph" name="ph" type="number" step="any" value="6.50" required />
+          </div>
+          <div>
+            <label for="rainfall">Rainfall (mm)</label>
+            <input id="rainfall" name="rainfall" type="number" step="any" value="202.93" required />
+          </div>
+        </div>
+
+        <div class="presets">
+          <button type="button" class="btn-chip" id="preset1">Colab Sample 1 (Rice)</button>
+          <button type="button" class="btn-chip" id="preset2">Colab Sample 2 (95/65/88)</button>
+          <button type="button" class="btn-chip" id="clearBtn">Clear</button>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Recommend Crop</button>
+        <div class="error-msg" id="errorBox"></div>
+      </form>
+
+      <aside class="card">
+        <div class="section-title">Prediction Output</div>
+        <div class="result-box" id="resultBox">
+          <p class="placeholder-text">
+            Values enter karke <strong>Recommend Crop</strong> dabayein. Yahan aapke Flask ML model ka live prediction aur confidence dikhega.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="metrics-grid">
+      <div class="card">
+        <div class="section-title">Model Comparison (Colab Output)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Train</th>
+              <th>Test</th>
+              <th>Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Decision Tree (depth=5)</td>
+              <td>88.75%</td>
+              <td><strong>86.59%</strong></td>
+              <td>2.16%</td>
+            </tr>
+            <tr>
+              <td>Random Forest (100 trees)</td>
+              <td>100.00%</td>
+              <td><strong>99.32%</strong></td>
+              <td>0.68%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Decision Tree Depth Analysis</div>
+        <div class="bars-list">
+          <div>
+            <div class="bar-label"><span>max_depth = 5</span><strong>Test: 86.59%</strong></div>
+            <div class="bar-bg"><div class="bar-fill amber" style="width: 86.59%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>max_depth = 8</span><strong>Test: 98.18%</strong></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 98.18%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>max_depth = 10</span><strong>Test: 97.95%</strong></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 97.95%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>max_depth = None</span><strong>Test: 97.95%</strong></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 97.95%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
